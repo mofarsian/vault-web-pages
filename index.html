@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vault</title>
+  <meta name="description" content="A local reading room and editor for your Obsidian vault.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#view">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="wordmark" href="#/library">Vault</a>
+      <span class="wordmark-sub t-caption" id="wordmark-sub">OBSIDIAN</span>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#/library" data-nav="library">Library</a>
+        <a href="#/notes" data-nav="notes">All notes</a>
+        <a href="#/links" data-nav="links">Links</a>
+        <a href="#/tags" data-nav="tags">Tags</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="search" id="search-wrap" role="search">
+          <svg class="icon search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <input id="search-input" class="search-input" type="search" placeholder="Search notes" autocomplete="off" spellcheck="false" aria-label="Search notes" aria-controls="search-panel" aria-expanded="false">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <div class="search-panel" id="search-panel" hidden></div>
+        </div>
+        <button class="pill pill-secondary pill-sm sync-btn" id="sync-btn" type="button" title="Sync vault to GitHub" aria-label="Sync vault to GitHub" hidden>
+          <svg class="icon sync-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3"/><polyline points="4 4 4 8 8 8"/><path d="M4 13a8 8 0 0 0 14.9 3"/><polyline points="20 20 20 16 16 16"/></svg>
+          <span class="sync-label" id="sync-label">Sync</span>
+        </button>
+        <button class="pill pill-primary pill-sm topbar-new" id="new-note-btn" type="button">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="topbar-new-label">New note</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Vault"></aside>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true"></aside>
+
+  <div class="modal-root" id="modal-root"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap" style="padding:48px 32px">
+      <h1>Vault needs JavaScript</h1>
+      <p>This local app renders your Markdown notes in the browser. Enable JavaScript to continue.</p>
+    </div>
+  </noscript>
+  <script>window.__VAULT_STATIC__ = {"pagesUrl": "https://mofarsian.github.io/vault-web-pages/", "repoUrl": "https://github.com/mofarsian/vault-web"};</script>
+  <script src="static/app.js"></script>
+</body>
+</html>
